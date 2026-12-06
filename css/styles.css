@@ -654,6 +654,16 @@ color: #48B1DF;
   width: 100%;
   max-width: 210px;
 }
+.brand-carousel--balanced .brand-page {
+  --brand-column-gap: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--brand-column-gap);
+}
+.brand-carousel--balanced .brand-item {
+  flex: 0 0 calc((100% - (var(--brand-columns) - 1) * var(--brand-column-gap)) / var(--brand-columns));
+}
 .brand-logo-slot {
   position: relative;
   overflow: hidden;
@@ -737,6 +747,9 @@ color: #48B1DF;
 }
 .brand-carousel.is-single-page .brand-carousel__arrow {
   display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-carousel__track { transition: none; }
 }
 .brand-area__footer {
   max-width: 720px;
@@ -1695,6 +1708,8 @@ padding: 14px 18px;
 max-width: 80%;
 max-height: 44px;
 }
+.brand-carousel--balanced .brand-page { --brand-column-gap: 14px; }
+.brand-carousel--balanced .brand-logo-slot { padding-inline: 8px; }
 .brand-carousel__arrow {
 width: 36px;
 height: 36px;
