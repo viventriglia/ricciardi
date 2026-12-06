@@ -1,5 +1,17 @@
 (function() {
     'use strict';
+
+    // File previews need the index file because no web server resolves directory URLs.
+    if (window.location.protocol === 'file:') {
+        document.querySelectorAll('a[href]').forEach(function(link) {
+            var href = link.getAttribute('href');
+            var path = href.split(/[?#]/, 1)[0];
+            if (link.protocol === 'file:' && path.endsWith('/') && !path.startsWith('/')) {
+                link.setAttribute('href', path + 'index.html' + href.slice(path.length));
+            }
+        });
+    }
+
     var nav = document.querySelector('#main-nav .site-nav');
     if (!nav) return;
     var items = Array.prototype.slice.call(nav.querySelectorAll('.site-nav__item'));
