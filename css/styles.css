@@ -753,25 +753,13 @@ color: #48B1DF;
 }
 .brand-area__footer {
   max-width: 720px;
-  margin: 36px auto 0;
-  text-align: center;
-}
-.services-area__footer {
-  max-width: 720px;
-  margin: 34px auto 0;
+  margin: 32px auto 0;
   text-align: center;
 }
 .brand-area__footer p {
   margin: 0 0 18px;
   font-size: 17px;
   line-height: 1.8;
-  color: #5d6873;
-}
-.services-area__footer p {
-  margin: 0 0 18px;
-  font-size: 18px;
-  line-height: 1.9;
-  font-weight: 400;
   color: #5d6873;
 }
 .page-breadcrumb {
@@ -804,13 +792,6 @@ color: #48B1DF;
 .support-page-shell {
     min-height: 0;
     padding-bottom: 82px;
-  }
-.page-shell .brand-area {
-    padding: 0;
-    background: transparent;
-  }
-.page-shell .brand-area__footer {
-    margin-top: 32px;
   }
 .support-questions-area {
   padding: 92px 0 96px;
@@ -1319,7 +1300,10 @@ border-right: 1px solid #171717;
 }
 #contact-us {
   padding: 78px 0 0;
-  background: #ffffff;
+}
+#contact-us,
+#contact {
+  background: #f8f8f6;
 }
 /*Contact*/
 .contact-info{
@@ -1331,9 +1315,6 @@ border-right: 1px solid #171717;
 }
 .contact-info .row > [class*="col-"] {
   display: flex;
-}
-#contact {
-  background: #ffffff;
 }
 .contact-card {
   min-height: 0;
@@ -1675,18 +1656,8 @@ filter: blur(14px);
 .brand-area {
 padding: 80px 0 65px;
 }
-.brand-area__footer {
-margin-top: 28px;
-}
 .brand-area__footer p {
 font-size: 16px;
-}
-.services-area__footer {
-margin-top: 24px;
-}
-.services-area__footer p {
-font-size: 17px;
-line-height: 1.85;
 }
 .about-link,
 .brand-area__cta {
@@ -1817,9 +1788,6 @@ background: #ffffff;
 .support-page-shell {
   min-height: 0;
   padding-bottom: 82px;
-  }
-.page-shell .brand-area {
-  padding: 0;
   }
 .support-questions-area {
 padding: 72px 0 76px;
@@ -1962,9 +1930,6 @@ background: #ffffff;
 .support-page-shell {
   min-height: 0;
   padding-bottom: 82px;
-  }
-.page-shell .brand-area {
-  padding: 0;
   }
 .support-questions-area {
 padding: 78px 0 82px;

@@ -137,7 +137,7 @@
     <noscript><link href="css/icons.css?v=20260712-01" rel="stylesheet"></noscript>
     <link rel="preload" href="css/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"> 
     <noscript><link href="css/animate.min.css" rel="stylesheet"></noscript>
-    <link href="css/styles.css?v=20261117-01" rel="stylesheet">
+    <link href="css/styles.css?v=20261206-03" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="shortcut icon" href="/favicon.ico"> 
     <link href="css/navigation.css?v=20261205-01" rel="stylesheet">
@@ -171,6 +171,7 @@
                                 <ul class="site-nav__sections">
                                     <li><a class="site-nav__section-link" href="#about">Chi siamo</a></li>
                                     <li><a class="site-nav__section-link" href="#services">Servizi</a></li>
+                                    <li><a class="site-nav__section-link" href="#marchi">I nostri marchi</a></li>
                                     <li><a class="site-nav__section-link" href="#contact-us">Contatti</a></li>
                                 </ul>
                             </div>
@@ -200,18 +201,6 @@
                                     <li><a class="site-nav__section-link" href="robot-rasaerba/index.html#marchi">I nostri marchi</a></li>
                                     <li><a class="site-nav__section-link" href="robot-rasaerba/index.html#supporto">Dalla scelta al supporto</a></li>
                                     <li><a class="site-nav__section-link" href="robot-rasaerba/index.html#domande-frequenti">Domande frequenti</a></li>
-                                </ul>
-                            </div>
-                        </li>
-                        <li class="site-nav__item">
-                            <div class="site-nav__row">
-                                <a class="site-nav__page" href="assistenza/index.html">Assistenza</a>
-                                <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="nav-assistenza-sections" aria-label="Sezioni Assistenza"><span aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="m5 7.5 5 5 5-5"></path></svg></span></button>
-                            </div>
-                            <div class="site-nav__panel" id="nav-assistenza-sections">
-                                <ul class="site-nav__sections">
-                                    <li><a class="site-nav__section-link" href="assistenza/index.html#marchi">I nostri marchi</a></li>
-                                    <li><a class="site-nav__section-link" href="assistenza/index.html#domande-ricorrenti">Domande frequenti</a></li>
                                 </ul>
                             </div>
                         </li>
@@ -391,12 +380,35 @@
 
                 </div>
             </div><!--/.row-->
-            <div class="services-area__footer wow fadeInUp" data-wow-duration="400ms" data-wow-delay="80ms">
-                <p>Vuoi approfondire i marchi che trattiamo e le nostre modalità di assistenza?</p>
-                <a class="brand-area__cta" href="assistenza/index.html">Scopri la nostra assistenza</a>
-            </div>
         </div><!--/.container-->
     </section><!--/#services-->
+
+    <section id="marchi" class="brand-area" aria-labelledby="marchi-title">
+        <div class="container">
+            <div class="section-header wow fadeInDown">
+                <h2 class="section-title" id="marchi-title">Assistenza autorizzata</h2>
+                <p>Offriamo assistenza tecnica autorizzata e vendita
+                    di marchi come Makita, Husqvarna, Kärcher, DAB, Segway e molti altri, garantendovi
+                    supporto qualificato e ricambi originali.
+                </p>
+            </div>
+            <div class="brand-carousel wow fadeInUp" data-wow-duration="500ms" data-wow-delay="0ms">
+                <button class="brand-carousel__arrow brand-carousel__arrow--prev" type="button" aria-label="Marchi precedenti">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="brand-carousel__viewport">
+                    <div class="brand-carousel__track"></div>
+                </div>
+                <button class="brand-carousel__arrow brand-carousel__arrow--next" type="button" aria-label="Marchi successivi">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="brand-area__footer wow fadeInUp" data-wow-duration="500ms" data-wow-delay="80ms">
+                <p>Non vedi ancora il marchio che ti serve? <br>Verifichiamo assistenza, ricambi e disponibilita in officina.</p>
+                <a class="brand-area__cta" href="#contact-us">Chiedi informazioni</a>
+            </div>
+        </div>
+    </section>
 
     <section id="contact-us">
         <div class="container">
@@ -489,6 +501,8 @@
     <script src="js/bootstrap.min.js"></script> 
     <script src="js/wow.min.js"></script>
     <script src="js/navigation.js?v=20261117-01"></script>
-    <script src="js/custom-scripts.js?v=20261117-01"></script>
+    <script src="images/brands/brands-manifest.js?v=20260609-01"></script>
+    <script src="js/brand-carousel.js?v=20261206-01"></script>
+    <script src="js/custom-scripts.js?v=20261206-01"></script>
 </body>
 </html>
