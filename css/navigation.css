@@ -87,6 +87,13 @@
     scroll-margin-top: calc(var(--mobile-nav-height,82px) + 14px);
   }
 }
+@media (min-width: 768px) and (max-width: 991px) {
+  #main-nav .navbar-brand img { height: 46px; }
+  #main-nav.navbar-default .site-nav { gap: 2px; }
+  #main-nav .site-nav__page { padding-inline: 8px 4px; font-size: 12px; }
+  #main-nav .site-nav__page::after { left: 8px; right: 4px; }
+  #main-nav .site-nav__item:first-child > .site-nav__panel { left: 0; right: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   #main-nav .site-nav__panel, #main-nav .site-nav--enhanced .site-nav__panel,
   #main-nav .site-nav__toggle span, #main-nav .site-nav__page::after { transition: none; }
