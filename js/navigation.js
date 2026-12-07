@@ -1,6 +1,16 @@
 (function() {
     'use strict';
 
+    // GitHub Pages exposes directory indexes at both URLs. Keep the explicit file for local previews.
+    if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+        var canonical = document.querySelector('link[rel="canonical"]');
+        var canonicalPath = canonical && new URL(canonical.href).pathname;
+        if (canonicalPath && canonicalPath.endsWith('/') && window.location.pathname === canonicalPath + 'index.html') {
+            window.location.replace(canonicalPath + window.location.search + window.location.hash);
+            return;
+        }
+    }
+
     // File previews need the index file because no web server resolves directory URLs.
     if (window.location.protocol === 'file:') {
         document.querySelectorAll('a[href]').forEach(function(link) {
