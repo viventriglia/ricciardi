@@ -1,53 +1,68 @@
 jQuery(function($) {
     'use strict';
 
-    var siteNoticeConfig = {
-        id: 'summer-2026',
-        startDate: '2026-07-01',
-        endDate: '2026-08-24',
-        iconClass: 'fa-solid fa-sailboat',
-        message: [
-            'A luglio e agosto resteremo chiusi il sabato.',
-            'Saremo in ferie dall\'8 al 24 agosto, riapriremo marted\u00ec 25.'
-        ]
-    };
+    function isSiteNoticeActive(config) {
+        var today = new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'Europe/Rome',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
 
-    function parseSiteNoticeDate(dateString, useEndOfDay) {
-        var parts;
-
-        if (!dateString) {
-            return null;
-        }
-
-        parts = dateString.split('-').map(function(part) {
-            return parseInt(part, 10);
-        });
-
-        if (parts.length !== 3 || parts.some(function(part) { return !Number.isFinite(part); })) {
-            return null;
-        }
-
-        if (useEndOfDay) {
-            return new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
-        }
-
-        return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+        return today >= config.noticeStart && today <= config.noticeEnd;
     }
 
-    function isSiteNoticeActive(config) {
-        var now = new Date();
-        var startDate = parseSiteNoticeDate(config.startDate, false);
-        var endDate = parseSiteNoticeDate(config.endDate, true);
+    function formatClosureMessage(config) {
+        var monthName = new Intl.DateTimeFormat('it-IT', { month: 'long', timeZone: 'UTC' });
+        var dayList = new Intl.ListFormat('it-IT');
+        var datesByMonth = new Map();
 
-        if (startDate && now < startDate) {
-            return false;
+        config.dates.slice().sort().forEach(function(date) {
+            var month = date.slice(0, 7);
+            if (!datesByMonth.has(month)) {
+                datesByMonth.set(month, []);
+            }
+            datesByMonth.get(month).push(Number(date.slice(-2)));
+        });
+
+        var periods = [];
+        datesByMonth.forEach(function(days, month) {
+            var labels = days.map(function(day) { return day === 1 ? '1°' : String(day); });
+            var last = days.length - 1;
+            var monthLabel = monthName.format(new Date(month + '-01T00:00:00Z'));
+            if (last > 0 && days[last] - days[0] === last) {
+                var rangeStart = days[0] === 1 ? "dall'1" : 'dal ' + labels[0];
+                periods.push(rangeStart + ' al ' + labels[last] + ' ' + monthLabel);
+            } else {
+                periods.push('il ' + dayList.format(labels) + ' ' + monthLabel);
+            }
+        });
+        return [config.messageIntro + ' ' + dayList.format(periods) + '.', config.greeting];
+    }
+
+    function applyClosureHours(config) {
+        var structuredData = document.getElementById('business-structured-data');
+        if (!structuredData || !config) {
+            return;
         }
 
-        if (endDate && now > endDate) {
-            return false;
-        }
+        var schema = JSON.parse(structuredData.textContent);
+        var business = schema['@graph'].find(function(item) {
+            return item['@type'] === 'LocalBusiness';
+        });
 
-        return true;
+        if (business) {
+            business.specialOpeningHoursSpecification = config.dates.map(function(date) {
+                return {
+                    '@type': 'OpeningHoursSpecification',
+                    opens: '00:00',
+                    closes: '00:00',
+                    validFrom: date,
+                    validThrough: date
+                };
+            });
+            structuredData.textContent = JSON.stringify(schema);
+        }
     }
 
     function getSiteNoticeStorageKey(config) {
@@ -122,7 +137,7 @@ jQuery(function($) {
             return;
         }
 
-        lines = Array.isArray(config.message) ? config.message : [config.message];
+        lines = formatClosureMessage(config);
         scheduleFrame = window.requestAnimationFrame || function(callback) {
             window.setTimeout(callback, 0);
         };
@@ -196,7 +211,8 @@ jQuery(function($) {
         });
     }
 
-    initSiteNotice(siteNoticeConfig);
+    applyClosureHours(window.holidayClosures);
+    initSiteNotice(window.holidayClosures);
 
     var heroSlider = (function() {
         var $slider = $('.hero-mobile-slider');
